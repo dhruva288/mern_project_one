@@ -19,9 +19,10 @@ const userSchema = new Schema({
     failedLoginAttempts: {type: Number,default: 0},
     lockUntil: Date,
     passwordChangedAt: Date,
-    emailVerificationToken: String,
-    emailVerificationExpires: Date
-
+    emailVerificationToken: {type: String,default:null},
+    emailVerificationExpires: {type: Date,default:null},
+    resetPasswordVerificationToken: {type: String,default:null},
+    resetPasswordVerificationExpires: {type: Date, default:null}
 });
 
 userSchema.methods.comparePassword = async function (passwordToCheck: string) {

@@ -1,3 +1,5 @@
+import type { User } from "@/models/User.js";
+import type { Request } from "express";
 import {Types} from "mongoose"
 
 interface IUser {
@@ -11,10 +13,12 @@ interface IUser {
     failedLoginAttempts: number;
     lockUntil?: Date;
     passwordChangedAt: Date;
-    emailVerificationToken: String;
-    emailVerificationExpires: Date;
-    createdAt: Date;
-    updatedAt: Date;    
+    emailVerificationToken?: String;
+    emailVerificationExpires?: Date;
+    resetPasswordVerificationToken?: string | null;
+    resetPasswordVerificationExpires?: NativeDate | null;
+    createdAt?: Date;
+    updatedAt?: Date;    
 }
 
 interface ISession {
@@ -35,4 +39,10 @@ interface IAuditLog {
     createdAt: Date;
 }
 
-export type { IUser, ISession, IAuditLog }
+type UserDoc = NonNullable<Awaited<ReturnType<typeof User.findById>>>;
+
+interface CustomRequest extends Request {
+  user?: UserDoc;
+}
+
+export type { IUser, ISession, IAuditLog,CustomRequest }
